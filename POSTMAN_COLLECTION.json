@@ -1,0 +1,414 @@
+{
+  "info": {
+    "_postman_id": "a6d4c84b-d401-4f29-9607-c83b90f16213",
+    "name": "DevConnect API (Lab 01)",
+    "description": "Postman collection covering all Developer and Project endpoints, including success and failure cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ariyan Sonawane\",\n  \"email\": \"ariyan@example.com\",\n  \"bio\": \"Backend Java & Spring Boot developer\",\n  \"githubUrl\": \"https://github.com/ariyan452007\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"MySQL\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Create Developer - Duplicate Email (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ariyan Duplicate\",\n  \"email\": \"ariyan@example.com\",\n  \"skills\": [\"Java\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Create Developer - Blank Name (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"valid@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Get All Developers (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/developers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers"]
+            }
+          }
+        },
+        {
+          "name": "Get Developer By ID (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Developer By Unknown ID (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "99999"]
+            }
+          }
+        },
+        {
+          "name": "Full Update Developer - PUT (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ariyan S.\",\n  \"email\": \"ariyan@example.com\",\n  \"bio\": \"Full-stack Java developer\",\n  \"githubUrl\": \"https://github.com/ariyan452007\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"Docker\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Partial Update Developer - PATCH (200 OK)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio via PATCH\",\n  \"email\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Existing Skill (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/search?skill=java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "java"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Nonexistent Skill (200 OK - Empty)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/developers/search?skill=Rust",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "developers", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "Rust"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API\",\n  \"description\": \"Developer & Project REST API in Spring Boot\",\n  \"status\": \"IN_PROGRESS\",\n  \"repoUrl\": \"https://github.com/ariyan452007/DevConnect\",\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"JPA\"],\n  \"developerIds\": [1]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Create Project - Unknown Developer ID (404 Not Found)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Broken Relationship Project\",\n  \"developerIds\": [99999]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Create Project - Duplicate Title (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Create Project - Duplicate Developer IDs (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Duplicate Member Project\",\n  \"developerIds\": [1, 1]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Get All Projects (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Get Project By ID (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Project By Unknown ID (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "99999"]
+            }
+          }
+        },
+        {
+          "name": "Full Update Project - PUT (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Backend v2\",\n  \"description\": \"Updated full project description\",\n  \"status\": \"COMPLETED\",\n  \"repoUrl\": \"https://github.com/ariyan452007/DevConnect\",\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"MySQL\"],\n  \"developerIds\": [1]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "Partial Update Project - PATCH (200 OK)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"title\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "Search Projects By Existing Skill (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/search?skill=spring%20boot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "spring boot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Projects By Nonexistent Skill (200 OK - Empty)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/search?skill=COBOL",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "search"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "COBOL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/developer/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "developer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Projects By Unknown Developer ID (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/developer/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "developer", "99999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
